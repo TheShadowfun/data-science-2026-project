@@ -1,1 +1,3 @@
 *-divvy-tripdata.csv
+*.pkl
+.ipynb_checkpoints/
