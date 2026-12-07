@@ -20,9 +20,8 @@ Project for LTAT.02.002 Introduction to Data Science (autumn 2026), University o
 | `02_jaotus_ja_baseline.ipynb` | Month-stratified 60/20/20 day split, 8 K-means destination regions (v1), and baselines |
 | `03_mudelid_ja_hindamine.ipynb` | Duration, destination (v1), and hourly demand models evaluated on all 73 test days |
 | `04_graafikud.ipynb` | Exploratory and evaluation figures (`graafik_*.pdf` / `.png`) |
-| `05_postri_graafikud.ipynb` | Final English A0 poster figures (`poster/`) |
+| `05_postri_graafikud.ipynb` | Final English A0 poster figures |
 | `ennustamine_v2/` | Extended Goal 2 analysis (`01`–`04` + GeoJSON) using **77 official Chicago community areas**, 500k/100k destination sample, top-3 accuracy, and spatial flow maps |
-| `poster/` | Final A0 poster PDF (`Andmeteaduse_poster.pdf`), LaTeX source (`main.tex`), and poster graphics |
 | `Andmesonastik.md` | Data sources, data quality issues, and feature tables |
 
 ## How to reproduce
