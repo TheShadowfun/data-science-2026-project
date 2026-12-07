@@ -10,24 +10,26 @@ Project for LTAT.02.002 Introduction to Data Science (autumn 2026), University o
 ## Data
 - **Divvy trips 2022:** 12 monthly files `2022MM-divvy-tripdata.csv` (5,667,717 rides), Kaggle `hansforstner/cyclistic-2022-data`, originally published under the Divvy Data License Agreement.
 - **Weather:** `ilm.csv`, hourly ERA5 reanalysis from the Open-Meteo Historical Weather API for 41.862915, -87.64877 (UTC).
-- The raw trip CSVs are git-ignored. Put them in the folder `fresh data/` (the notebooks look there). The CSVs in the repository root are only Git LFS pointer files, not real data.
+- The raw trip CSVs and intermediate `*.pkl` files are git-ignored due to size. Download the 12 monthly CSVs into the repository root (or `fresh data/`) before running the notebooks.
 - Data dictionary and known data problems (Estonian): `Andmesonastik.md`.
 
-## Files
-| File | Content |
+## Repository structure
+| Path | Content |
 | --- | --- |
-| `Andmesonastik.md` | data sources, documentation problems, feature tables |
-| `01_andmete_puhastamine.ipynb` | integrate, clean and construct features; writes `clean_trips.pkl` and `hourly_demand.pkl` |
-| `02_jaotus_ja_baseline.ipynb` | day split stratified by month (train / validation / test), destination as Chicago community area, baselines |
-| `03_mudelid_ja_hindamine.ipynb` | models for duration, destination and hourly demand, evaluation on all test-day rides |
-| `04_graafikud.ipynb` | ten poster figures (`graafik_*.pdf` and `.png`), incl. community-area maps of flows, start/end heatmaps by time of day and weather |
-| `Boundaries_-_Community_Areas_20261204.geojson` | boundaries of Chicago's 77 community areas (Chicago Data Portal), used to assign every start and end point to an area |
-| `IDS2026_HW07.ipynb` | data understanding (earlier homework) |
+| `01_andmete_puhastamine.ipynb` | Data cleaning, timezone alignment, calendar/weather feature engineering (`clean_trips.pkl`, `hourly_demand.pkl`) |
+| `02_jaotus_ja_baseline.ipynb` | Month-stratified 60/20/20 day split, 8 K-means destination regions (v1), and baselines |
+| `03_mudelid_ja_hindamine.ipynb` | Duration, destination (v1), and hourly demand models evaluated on all 73 test days |
+| `04_graafikud.ipynb` | Exploratory and evaluation figures (`graafik_*.pdf` / `.png`) |
+| `05_postri_graafikud.ipynb` | Final English A0 poster figures (`poster/`) |
+| `ennustamine_v2/` | Extended Goal 2 analysis (`01`–`04` + GeoJSON) using **77 official Chicago community areas**, 500k/100k destination sample, top-3 accuracy, and spatial flow maps |
+| `poster/` | Final A0 poster PDF (`Andmeteaduse_poster.pdf`), LaTeX source (`main.tex`), and poster graphics |
+| `Andmesonastik.md` | Data sources, data quality issues, and feature tables |
 
 ## How to reproduce
-1. Python 3 with `pandas`, `numpy`, `matplotlib`, `scikit-learn` and `jupyter`.
-2. Run notebooks `01`, `02`, `03`, `04` in this order (Kernel > Restart & Run All). Each notebook finds its data folder automatically.
-3. The intermediate files (`*.pkl`, `clean_trips.pkl` is about 1.4 GB) are written next to the raw data and are git-ignored.
+1. Python 3 with `pandas`, `numpy`, `matplotlib`, `scikit-learn`, and `jupyter`.
+2. Place the 12 `2022MM-divvy-tripdata.csv` files in the repository root (or `fresh data/`).
+3. Run `01`, `02`, `03`, `04`, `05` in order (*Kernel → Restart & Run All*).
+4. To reproduce the 77-community-area Goal 2 pipeline separately (without overwriting root pickles), run `ennustamine_v2/01`,`02`,`03`, `04` in order.
 
 ## Main results (test data, 73 days and 1,083,629 rides not used for fitting)
 - **Hourly demand** (RMSE in trips per hour): overall mean 342.5, day type x hour x user type 257.1, random forest with month 136.0, random forest with month and weather 106.7.
@@ -38,3 +40,6 @@ Project for LTAT.02.002 Introduction to Data Science (autumn 2026), University o
 - One year of data (2022). Weather is a model reanalysis for a single point, not measurements.
 - Days are split randomly (stratified by month), so neighbouring days appear in both train and test. The hourly-demand error is probably optimistic.
 - Daylight-saving changes shift some durations by 60 minutes. E-bike coordinates are rounded to about 1 km.
+
+## Use of AI
+Generative AI tools (Claude, Gemini) were used for coding assistance and language editing.
